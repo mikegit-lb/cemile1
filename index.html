@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading — Guided Practice (Matching Headings · Matching Information · Summary Completion)</title>
+<style>
+  :root{
+    --ink:#1f2933; --soft:#52606d; --line:#d9e2ec; --bg:#ffffff; --panel:#f7f9fc;
+    --accent:#2c6e91; --accent2:#1d4e6b; --good:#1b873f; --bad:#c0392b;
+    --amber-bg:#fff7e6; --amber-line:#e0a800; --amber-ink:#7a5b00;
+    --mark:#fff2a8; --highlightbtn:#ffe14d;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#eef2f6;color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif; line-height:1.6;}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px;}
+  header.hero{background:linear-gradient(135deg,var(--accent2),var(--accent));
+    color:#fff;border-radius:14px;padding:30px 32px;margin-bottom:22px;}
+  header.hero h1{margin:0 0 6px;font-size:1.7rem;line-height:1.25;}
+  header.hero p{margin:4px 0;opacity:.95;font-size:.98rem;}
+  .pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:3px 11px;border-radius:999px;font-size:.78rem;margin:6px 6px 0 0;font-family:Arial,sans-serif;}
+  section.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;
+    padding:26px 30px;margin-bottom:22px;box-shadow:0 1px 3px rgba(20,40,60,.05);}
+  h2{font-size:1.35rem;color:var(--accent2);margin:0 0 4px;border-bottom:3px solid var(--line);padding-bottom:8px;}
+  h3{font-size:1.1rem;color:var(--accent2);margin:22px 0 8px;}
+  h4{font-size:1rem;margin:16px 0 6px;color:var(--ink);}
+  .lead{color:var(--soft);font-size:.97rem;margin-top:6px;}
+  .mono,.tag{font-family:Arial,Helvetica,sans-serif;}
+  .tag{display:inline-block;font-size:.72rem;background:var(--panel);border:1px solid var(--line);
+    border-radius:6px;padding:2px 8px;color:var(--soft);margin-right:6px;}
+  /* Callouts */
+  .callout{border-left:5px solid var(--accent);background:var(--panel);
+    padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:.95rem;}
+  .callout.method{border-left-color:var(--accent);}
+  .callout.l1{border-left-color:var(--amber-line);background:var(--amber-bg);color:var(--amber-ink);}
+  .callout.tip{border-left-color:var(--good);background:#eefaf1;}
+  .callout h4{margin-top:0;}
+  ol.steps{margin:8px 0 8px 4px;padding-left:22px;}
+  ol.steps li{margin:6px 0;}
+  /* Roadmap */
+  .road{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px;}
+  .phase{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--panel);}
+  .phase .ph-h{font-family:Arial,sans-serif;font-weight:bold;color:var(--accent2);font-size:1.02rem;}
+  .phase .ph-b{font-size:.78rem;color:#fff;background:var(--accent);border-radius:999px;padding:2px 10px;
+    font-family:Arial,sans-serif;display:inline-block;margin-left:8px;}
+  .phase ul{margin:8px 0 0;padding-left:20px;font-size:.92rem;}
+  table.band{border-collapse:collapse;width:100%;margin-top:12px;font-family:Arial,sans-serif;font-size:.88rem;}
+  table.band th,table.band td{border:1px solid var(--line);padding:8px 10px;text-align:center;}
+  table.band th{background:var(--accent2);color:#fff;}
+  table.band tr:nth-child(even){background:var(--panel);}
+  /* Vocab flip cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;margin-top:12px;}
+  .flip{perspective:1100px;height:170px;cursor:pointer;}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+  .flip.is-flipped .flip-in{transform:rotateY(180deg);}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;border:1px solid var(--line);
+    padding:14px;display:flex;flex-direction:column;justify-content:center;}
+  .face.front{background:linear-gradient(135deg,#eaf2f7,#dbe9f1);}
+  .face.front .w{font-family:Arial,sans-serif;font-weight:bold;font-size:1.18rem;color:var(--accent2);}
+  .face.front .pos{font-style:italic;color:var(--soft);font-size:.85rem;margin-top:4px;}
+  .face.front .hint{margin-top:auto;font-size:.72rem;color:var(--soft);font-family:Arial,sans-serif;}
+  .face.back{background:#fff;transform:rotateY(180deg);overflow:auto;font-size:.84rem;}
+  .face.back .def{font-weight:bold;}
+  .face.back .ex{color:var(--soft);margin-top:6px;font-style:italic;}
+  .face.back .l1{color:var(--amber-ink);background:var(--amber-bg);border-radius:6px;padding:4px 6px;margin-top:6px;
+    font-family:Arial,sans-serif;font-size:.74rem;}
+  /* Passage + margin notes layout */
+  .reader{display:grid;grid-template-columns:1fr 270px;gap:18px;margin-top:14px;}
+  @media(max-width:860px){.reader{grid-template-columns:1fr;} .cards{grid-template-columns:1fr 1fr;}}
+  .passage{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:#fffdf8;}
+  .passage p{margin:0 0 13px;}
+  .passage .pl{font-family:Arial,sans-serif;font-weight:bold;color:var(--accent);margin-right:6px;}
+  .passage.hl-on{cursor:text;}
+  mark.uh{background:var(--mark);padding:0 1px;border-radius:2px;}
+  .notes-col{position:sticky;top:12px;align-self:start;}
+  .notes-col label{font-family:Arial,sans-serif;font-size:.78rem;color:var(--soft);display:block;margin-bottom:4px;}
+  .notes-col textarea{width:100%;min-height:230px;border:1px dashed var(--accent);border-radius:8px;padding:10px;
+    font-family:Arial,sans-serif;font-size:.86rem;background:#fffef9;resize:vertical;}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+  button.btn{font-family:Arial,sans-serif;font-size:.84rem;border:1px solid var(--accent);background:#fff;
+    color:var(--accent2);padding:7px 13px;border-radius:8px;cursor:pointer;}
+  button.btn:hover{background:var(--panel);}
+  button.btn.solid{background:var(--accent);color:#fff;}
+  button.btn.hi.active{background:var(--highlightbtn);border-color:var(--amber-line);color:#5a4500;}
+  /* Strategy notebox */
+  .notebox{margin-top:12px;}
+  .notebox label{font-family:Arial,sans-serif;font-size:.8rem;color:var(--accent2);font-weight:bold;display:block;margin-bottom:4px;}
+  .notebox textarea{width:100%;min-height:64px;border:1px dashed var(--good);border-radius:8px;padding:9px;
+    font-family:Arial,sans-serif;font-size:.88rem;background:#f6fdf8;resize:vertical;}
+  /* Questions */
+  .q{margin:10px 0;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;
+    display:flex;gap:10px;align-items:flex-start;font-size:.95rem;}
+  .q .num{font-family:Arial,sans-serif;font-weight:bold;color:var(--accent2);min-width:26px;}
+  .q .body{flex:1;}
+  .q select,.q input[type=text]{font-family:Arial,sans-serif;font-size:.9rem;padding:4px 6px;
+    border:1px solid var(--line);border-radius:6px;margin-top:4px;}
+  .res{font-family:Arial,sans-serif;font-size:.82rem;margin-top:5px;display:none;}
+  .res.show{display:block;}
+  .res.ok{color:var(--good);} .res.no{color:var(--bad);}
+  .headings-list{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0;}
+  .headings-list ul{list-style:none;margin:0;padding:0;font-size:.92rem;}
+  .headings-list li{padding:3px 0;}
+  .headings-list .rn{font-family:Arial,sans-serif;color:var(--accent);font-weight:bold;margin-right:8px;}
+  .wordbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;
+    font-family:Arial,sans-serif;font-size:.9rem;}
+  .wordbox span{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:6px;
+    padding:3px 9px;margin:4px;}
+  .scoreline{font-family:Arial,sans-serif;font-weight:bold;margin-top:12px;font-size:1rem;color:var(--accent2);}
+  .answers{display:none;margin-top:14px;border-top:2px dashed var(--line);padding-top:12px;}
+  .answers.show{display:block;}
+  .answers table{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:.86rem;}
+  .answers td,.answers th{border:1px solid var(--line);padding:6px 9px;vertical-align:top;}
+  .answers th{background:var(--accent2);color:#fff;}
+  .footnote{font-size:.82rem;color:var(--soft);margin-top:10px;}
+  .toc{columns:2;font-family:Arial,sans-serif;font-size:.92rem;}
+  .toc a{color:var(--accent2);text-decoration:none;} .toc a:hover{text-decoration:underline;}
+  details.exp{margin-top:6px;} details.exp summary{cursor:pointer;font-family:Arial,sans-serif;font-size:.82rem;color:var(--accent);}
+  .saveflash{font-family:Arial,sans-serif;font-size:.78rem;color:var(--good);margin-left:8px;}
+  .timer{font-family:Arial,sans-serif;font-weight:bold;color:var(--accent2);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>IELTS Academic Reading — Guided Practice Pack</h1>
+  <p><strong>Matching Headings · Matching Information · Summary Completion</strong></p>
+  <p>Prepared for Cemile &nbsp;|&nbsp; Target: Band 5.5 → 6.5/7 &nbsp;|&nbsp; LBEnglishCo, Denizli</p>
+  <div>
+    <span class="pill">3 original passages</span>
+    <span class="pill">Pre-taught vocabulary</span>
+    <span class="pill">Step-by-step method</span>
+    <span class="pill">Highlight &amp; margin notes</span>
+    <span class="pill">Self-scoring + answer keys</span>
+  </div>
+</header>
+
+<section class="card">
+  <h2>How to use this pack</h2>
+  <p class="lead">Work through each module in the same order — it is built the way a good lesson is built, so that the hard part feels easy by the time you reach it.</p>
+  <ol class="steps">
+    <li><strong>Warm up the words first.</strong> Flip every vocabulary card and say the word out loud before you read. Known words = faster reading.</li>
+    <li><strong>Read the method, then write your own note.</strong> Each module explains exactly how to solve that question type. Fill in the green "my takeaway" box in your own words.</li>
+    <li><strong>Do the passage with the highlighter on.</strong> Turn on the highlighter, mark the key lines, and jot ideas in the margin note column.</li>
+    <li><strong>Answer, then check.</strong> Choose your answers, press <em>Check this module</em>, read the explanations, and note any mistake.</li>
+    <li><strong>Score yourself</strong> at the bottom and see which band your raw score points to.</li>
+  </ol>
+  <div class="callout tip"><strong>Your notes are saved automatically</strong> in this browser. You can close the file and come back — your highlights, margin notes and takeaways will still be here. Use the <em>Clear my notes</em> button at the very bottom only when you want a fresh copy.</div>
+
+  <h3>Contents</h3>
+  <div class="toc">
+    <a href="#roadmap">▸ Roadmap: Band 5.5 → 6.5/7</a><br>
+    <a href="#m1">▸ Module 1 — Matching Headings</a><br>
+    <a href="#m2">▸ Module 2 — Matching Information</a><br>
+    <a href="#m3">▸ Module 3 — Summary Completion</a><br>
+    <a href="#score">▸ Self-scoring &amp; band table</a><br>
+  </div>
+</section>
+
+<!-- ============== ROADMAP ============== -->
+<section class="card" id="roadmap">
+  <h2>Reading Roadmap — Band 5.5 → 6.5 / 7</h2>
+  <p class="lead">Honest version: reading bands move with <em>hours of focused practice</em>, not with speed-reading tricks. A realistic guide is roughly <strong>120 guided hours per +0.5 band</strong>. So 5.5 → 6.5 is about a term of steady work, and 6.5 → 7 is slower again. The good news: with the Fall 2027 runway, this is very comfortably doable at <strong>about 5–6 reading hours a week</strong> with review days built in.</p>
+
+  <div class="road">
+    <div class="phase">
+      <span class="ph-h">Phase 1 — Foundations</span><span class="ph-b">Weeks 1–6 · target a steady 5.5→6.0</span>
+      <ul>
+        <li>Master the <strong>skim → read questions → scan → check</strong> sequence.</li>
+        <li>These three question types: <strong>Matching Headings, Matching Information, Summary Completion</strong> (this pack).</li>
+        <li>Build 40–50 academic words; train <strong>paraphrase recognition</strong> (the #1 reading skill).</li>
+        <li>Un-timed first, then a soft 22-minute limit on one passage.</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <span class="ph-h">Phase 2 — Accuracy &amp; timing</span><span class="ph-b">Weeks 7–14 · target 6.0→6.5</span>
+      <ul>
+        <li>Add <strong>True/False/Not Given, Yes/No/Not Given, Multiple Choice, Matching Sentence Endings</strong>.</li>
+        <li>One <strong>timed single passage</strong> every session (20 min); start an <strong>error log</strong>.</li>
+        <li>Drill the NG vs FALSE distinction and "trap" distractors.</li>
+        <li>Weekly review day — re-do past questions from memory, not by re-reading.</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <span class="ph-h">Phase 3 — Exam stamina</span><span class="ph-b">Weeks 15–24 · target 6.5→7.0</span>
+      <ul>
+        <li>Full <strong>3-passage tests under 60 minutes</strong>, including abstract Passage-3 texts.</li>
+        <li>Tighten timing to <strong>~20 min/passage</strong>; bank time on Passage 1.</li>
+        <li>Review the error log: most lost marks are <em>paraphrase</em> + <em>word-limit</em> slips, not vocabulary.</li>
+        <li>Pair with <strong>Cambridge IELTS 15–20</strong> full reading tests for authentic exposure.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout l1"><h4>Turkish L1 reading note</h4>Turkish academic texts tend to state things very directly, so Turkish learners often pick <em>False</em> when the answer is really <em>Not Given</em>, and they hunt for the <em>exact</em> word instead of a paraphrase. Both habits are trainable — every module below targets them.</div>
+  <div class="callout tip"><strong>Plateaus are normal.</strong> Around Band 6 progress can feel stuck for a few weeks. That is your brain consolidating, not failing. Keep the review days and the gains return.</div>
+</section>
+
+<!-- ============== MODULE 1: MATCHING HEADINGS ============== -->
+<section class="card" id="m1">
+  <h2>Module 1 — Matching Headings</h2>
+  <p class="lead">This type tests one thing only: can you find the <strong>main idea</strong> of each paragraph? Not the details — the headline.</p>
+
+  <h3>Step 1 · Warm up the vocabulary</h3>
+  <p class="footnote">Click each card to flip it. Say the word, then read the meaning and example. (7 words)</p>
+  <div class="cards" data-cards>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">bark</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">the hard outer covering of a tree</div><div class="ex">"Cork is made from the bark of a special oak tree."</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">to harvest</div><div class="pos">verb</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">to gather or collect a crop / natural product</div><div class="ex">"The bark is harvested every nine years."</div><div class="l1">L1 tip: also a noun — "a good harvest".</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">elastic</div><div class="pos">adjective</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">able to stretch and return to its original shape</div><div class="ex">"Cork is elastic, so it springs back after being pressed."</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">insulation</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">material that stops heat, cold or sound passing through</div><div class="ex">"Cork is used as insulation in walls and floors."</div><div class="l1">L1 tip: verb = "to insulate"; adjective = "insulating".</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">biodiversity</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">the variety of plant and animal life in a place</div><div class="ex">"Cork forests are rich in biodiversity."</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">sustainable</div><div class="pos">adjective</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">able to continue without damaging the environment</div><div class="ex">"Harvesting cork is a sustainable industry."</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">to decline</div><div class="pos">verb</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">to become smaller, fewer or weaker</div><div class="ex">"Demand for cork declined in the 1990s."</div><div class="l1">L1 tip: collocation — "a sharp / steady decline in".</div></div>
+    </div></div>
+  </div>
+
+  <h3>Step 2 · The method (how to solve it)</h3>
+  <div class="callout method">
+    <h4>Matching Headings — 5 moves</h4>
+    <ol class="steps">
+      <li><strong>Do NOT read the whole paragraph first.</strong> Read the <em>first sentence</em>, then the <em>last sentence</em>. That is usually where the main idea lives.</li>
+      <li><strong>Say the paragraph's idea in 4–5 of your own words</strong> before you look at the headings.</li>
+      <li><strong>Find the heading that matches your idea</strong> — the correct heading is a <em>paraphrase</em>, not the same words.</li>
+      <li><strong>Beware the "same-word" trap.</strong> A heading may repeat a word from the paragraph but point to a <em>detail</em>, not the main idea. Reject it.</li>
+      <li><strong>Cross off used headings.</strong> There are always more headings than paragraphs — some are never used. Leave the hardest paragraphs till last.</li>
+    </ol>
+  </div>
+  <div class="callout l1"><strong>Turkish L1 trap:</strong> don't choose a heading just because you recognise one matching word. Match the <em>idea</em>. Example below: a heading about "damage from harvesting" looks tempting for the paragraph about harvesting — but that paragraph says the tree is <em>not</em> harmed. Opposite meaning = wrong heading.</div>
+
+  <div class="notebox">
+    <label for="nb-m1">✏️ My takeaway — how I will tackle Matching Headings (write it in your own words):</label>
+    <textarea id="nb-m1" data-save placeholder="e.g. First + last sentence only. Say the idea in my words. Watch the same-word trap..."></textarea>
+  </div>
+
+  <h3>Step 3 · The practice passage</h3>
+  <p class="footnote">The passage has <strong>eight</strong> paragraphs, <strong>A–H</strong>. Paragraph <strong>A</strong> is done for you as an example. Choose a heading for paragraphs <strong>B–H</strong> from the list of eleven headings.</p>
+
+  <div class="toolbar">
+    <button class="btn hi" data-hl="p1">🖊️ Highlighter: OFF</button>
+    <button class="btn" data-clearhl="p1">Clear highlights</button>
+    <span class="timer" data-timer="t1">⏱️ Suggested: 18 min</span>
+  </div>
+
+  <div class="reader">
+    <div>
+      <div class="headings-list">
+        <strong>List of Headings</strong>
+        <ul>
+          <li><span class="rn">i</span>New directions for an old material</li>
+          <li><span class="rn">ii</span>A collection method that spares the tree</li>
+          <li><span class="rn">iii</span>How cork is shipped around the world</li>
+          <li><span class="rn">iv</span>The traditional use that built cork's reputation</li>
+          <li><span class="rn">v</span>The natural source of cork &nbsp;<em>(Example — Paragraph A)</em></li>
+          <li><span class="rn">vi</span>A range of unexpected applications</li>
+          <li><span class="rn">vii</span>The microscopic features behind cork's qualities</li>
+          <li><span class="rn">viii</span>The damage caused by harvesting</li>
+          <li><span class="rn">ix</span>Why cork landscapes matter to wildlife</li>
+          <li><span class="rn">x</span>Competition that endangers the industry</li>
+          <li><span class="rn">xi</span>The high price of quality cork</li>
+        </ul>
+      </div>
+
+      <div class="passage" data-passage="p1">
+        <p><span class="pl">A</span>Cork is one of nature's most extraordinary materials, yet most people only ever meet it as the stopper in a wine bottle. It is harvested from the cork oak, a slow-growing evergreen tree known to scientists as <em>Quercus suber</em>. The tree thrives in the warm, dry climate of the western Mediterranean, and the great majority of the world's cork comes from just a handful of countries. Portugal alone produces around half of the global supply, with Spain, Italy and parts of North Africa accounting for much of the rest. These cork oak landscapes have shaped the economy and the scenery of southern Europe for centuries.</p>
+        <p><span class="pl">B</span>What makes cork unusual is the way it is collected. Unlike timber, cork does not require the tree to be cut down. Instead, skilled workers use a special axe to strip away the outer bark by hand, leaving the living tree unharmed. A cork oak is not touched until it is about 25 years old, and after the first harvest its bark can be removed only once every nine years. A single healthy tree may live for two centuries and be stripped more than a dozen times during its life. This gentle, repeated harvest is one of the few examples of a valuable raw material being taken from a tree without killing it.</p>
+        <p><span class="pl">C</span>The secret of cork's usefulness lies in its structure. Under a microscope, cork is revealed to be a mass of millions of tiny cells, each one sealed and filled with a gas similar to air. Because so much of the material is actually empty space, cork is remarkably light. The same honeycomb-like arrangement makes it springy, so that it returns to its original shape after being squeezed, and allows it to resist the passage of heat, sound and liquid. These qualities are not the result of any human invention; they occur naturally in the bark.</p>
+        <p><span class="pl">D</span>For hundreds of years, cork has been valued above all for one job: sealing bottles of wine. A cork stopper grips the neck of the bottle tightly, keeping the wine in and most of the air out, while still allowing a tiny, slow exchange of gases that many believe helps fine wine to mature. This single use made cork famous around the world and, until recently, supported the entire industry. The link between cork and wine is so strong that, for most consumers, the two are almost impossible to separate.</p>
+        <p><span class="pl">E</span>In recent decades, however, cork has found its way into a surprising range of new products. Its lightness and insulating power have made it popular as a flooring and wall material in homes and offices. Engineers have used it in the heat shields of spacecraft and in the cores of cricket balls and baseballs. Designers now turn it into handbags, shoes and furniture, attracted by the fact that it is soft, waterproof and unusually hard to set alight. Few natural materials have proved so adaptable to such different demands.</p>
+        <p><span class="pl">F</span>The benefits of cork reach far beyond the products it becomes. The cork oak forests of the Mediterranean, sometimes called <em>montados</em>, are among the richest habitats in Europe. They shelter rare animals such as the Iberian lynx and several kinds of eagle, and the trees themselves absorb large amounts of carbon dioxide from the atmosphere. Remarkably, a cork oak takes in even more of this gas while it is regrowing its bark after a harvest, which means that a well-managed, regularly stripped forest can be better for the climate than one left untouched.</p>
+        <p><span class="pl">G</span>Despite these advantages, the cork industry has faced serious difficulties. From the 1990s onwards, many wine producers began closing their bottles with cheap plastic stoppers or metal screw caps instead of cork. As demand fell, the price paid to cork farmers dropped, and some began to wonder whether their forests were worth keeping. This is a worrying trend, because if the <em>montados</em> are abandoned, the wildlife and the climate benefits they provide could disappear along with them.</p>
+        <p><span class="pl">H</span>Researchers and companies are now working hard to give cork a new future. Scientists are combining cork with other substances to create lightweight composite materials for cars and aircraft, and some firms are even experimenting with cork that can be shaped by 3D printers. Used corks are increasingly collected and recycled into new goods rather than being thrown away. Thanks to such efforts, many in the industry are hopeful that this ancient material will remain useful, and its forests protected, for generations to come.</p>
+      </div>
+    </div>
+    <div class="notes-col">
+      <label for="mn-p1">📝 Margin notes (paragraph ideas, key words):</label>
+      <textarea id="mn-p1" data-save placeholder="A = where cork comes from
+B = ...
+C = ...
+D = ...
+E = ...
+F = ...
+G = ...
+H = ..."></textarea>
+    </div>
+  </div>
+
+  <h3>Step 4 · Questions 1–7</h3>
+  <p class="footnote">Choose the correct heading (i–xi) for each paragraph.</p>
+  <div data-quiz="mh">
+    <div class="q"><span class="num">1</span><div class="body">Paragraph B
+      <br><select data-q="1"><option value="">— choose —</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option><option>xi</option></select>
+      <div class="res" data-res="1"></div></div></div>
+    <div class="q"><span class="num">2</span><div class="body">Paragraph C
+      <br><select data-q="2"><option value="">— choose —</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option><option>xi</option></select>
+      <div class="res" data-res="2"></div></div></div>
+    <div class="q"><span class="num">3</span><div class="body">Paragraph D
+      <br><select data-q="3"><option value="">— choose —</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option><option>xi</option></select>
+      <div class="res" data-res="3"></div></div></div>
+    <div class="q"><span class="num">4</span><div class="body">Paragraph E
+      <br><select data-q="4"><option value="">— choose —</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option><option>xi</option></select>
+      <div class="res" data-res="4"></div></div></div>
+    <div class="q"><span class="num">5</span><div class="body">Paragraph F
+      <br><select data-q="5"><option value="">— choose —</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option><option>xi</option></select>
+      <div class="res" data-res="5"></div></div></div>
+    <div class="q"><span class="num">6</span><div class="body">Paragraph G
+      <br><select data-q="6"><option value="">— choose —</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option><option>xi</option></select>
+      <div class="res" data-res="6"></div></div></div>
+    <div class="q"><span class="num">7</span><div class="body">Paragraph H
+      <br><select data-q="7"><option value="">— choose —</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option><option>x</option><option>xi</option></select>
+      <div class="res" data-res="7"></div></div></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn solid" data-check="mh">✓ Check this module</button>
+    <button class="btn" data-reveal="ans-mh">Show full answer key</button>
+    <span class="scoreline" data-score="mh"></span>
+  </div>
+
+  <div class="answers" id="ans-mh">
+    <h4>Answer key &amp; explanations — Matching Headings</h4>
+    <table>
+      <tr><th>Q</th><th>Para</th><th>Answer</th><th>Why</th></tr>
+      <tr><td>—</td><td>A</td><td>v (example)</td><td>Names the tree (<em>Quercus suber</em>) and the countries it grows in — the <em>source</em> of cork.</td></tr>
+      <tr><td>1</td><td>B</td><td><strong>ii</strong></td><td>The bark is stripped "leaving the living tree unharmed" — a collection method that spares the tree. Trap: <em>viii "damage caused by harvesting"</em> is the opposite meaning.</td></tr>
+      <tr><td>2</td><td>C</td><td><strong>vii</strong></td><td>"Under a microscope… millions of tiny cells" → the microscopic structure that explains cork's qualities.</td></tr>
+      <tr><td>3</td><td>D</td><td><strong>iv</strong></td><td>"valued above all for one job: sealing bottles of wine… made cork famous" → the traditional, reputation-building use.</td></tr>
+      <tr><td>4</td><td>E</td><td><strong>vi</strong></td><td>Spacecraft, sports balls, handbags → a range of unexpected applications.</td></tr>
+      <tr><td>5</td><td>F</td><td><strong>ix</strong></td><td>"richest habitats… shelter rare animals" → why cork landscapes matter to wildlife.</td></tr>
+      <tr><td>6</td><td>G</td><td><strong>x</strong></td><td>Plastic stoppers and screw caps replacing cork → competition that endangers the industry. Trap: <em>xi "high price"</em> — the passage says the price <em>dropped</em>.</td></tr>
+      <tr><td>7</td><td>H</td><td><strong>i</strong></td><td>Composites, 3D printing, recycling → new directions for an old material.</td></tr>
+    </table>
+    <p class="footnote">Never used: <strong>iii</strong> (shipping — not mentioned), <strong>viii</strong> (damage — opposite of B), <strong>xi</strong> (high price — opposite of G). These "distractor" headings are normal: there are always more headings than paragraphs.</p>
+  </div>
+</section>
+
+<!-- ============== MODULE 2: MATCHING INFORMATION ============== -->
+<section class="card" id="m2">
+  <h2>Module 2 — Matching Information</h2>
+  <p class="lead">Here you are given statements and must find <strong>which paragraph contains</strong> each piece of information. Different from headings: you are hunting a <em>specific detail</em>, not the main idea — and a paragraph letter can be used more than once.</p>
+
+  <h3>Step 1 · Warm up the vocabulary</h3>
+  <p class="footnote">Click to flip. (7 words)</p>
+  <div class="cards" data-cards>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">a hive</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">a structure where bees live and make honey</div><div class="ex">"There are hives on the hotel roof."</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">to pollinate</div><div class="pos">verb</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">to carry pollen so a plant can make seeds/fruit</div><div class="ex">"Bees pollinate the plants in city gardens."</div><div class="l1">L1 tip: noun = "pollination"; person/thing = "a pollinator".</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">a pesticide</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">a chemical used to kill insects or pests on crops</div><div class="ex">"Farmland often contains pesticides that harm bees."</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">a habitat</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">the natural home of an animal or plant</div><div class="ex">"Wildflowers create a habitat for wild bees."</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">to decline</div><div class="pos">verb</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">to fall in number or amount</div><div class="ex">"Bee populations have declined in recent years."</div><div class="l1">L1 tip: review word from Module 1 — spaced practice!</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">overcrowding</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">too many of something in too small a space</div><div class="ex">"Overcrowding means the bees compete for nectar."</div><div class="l1">L1 tip: verb "to overcrowd"; adj "overcrowded".</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">to register</div><div class="pos">verb</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">to record something officially on a list</div><div class="ex">"In some cities, hives must be registered."</div><div class="l1">L1 tip: noun = "registration".</div></div>
+    </div></div>
+  </div>
+
+  <h3>Step 2 · The method (how to solve it)</h3>
+  <div class="callout method">
+    <h4>Matching Information — 5 moves</h4>
+    <ol class="steps">
+      <li><strong>Do the questions in the order that is easiest</strong>, not 1→8. Start with statements that contain a unique, easy-to-spot word (a name, a number, a place).</li>
+      <li><strong>Underline the key noun(s)</strong> in each statement and predict a paraphrase — the passage will not use the same words.</li>
+      <li><strong>Scan paragraph by paragraph</strong> for that idea. Read only the matching lines closely.</li>
+      <li><strong>A letter can repeat.</strong> If two statements both point to paragraph F, that is fine — do not force a different letter.</li>
+      <li><strong>Leave "main idea" statements for last.</strong> The hardest ones describe a whole paragraph; the easiest name a concrete fact.</li>
+    </ol>
+  </div>
+  <div class="callout l1"><strong>Turkish L1 trap:</strong> matching information rewards <em>scanning for meaning</em>, not reading every word. Resist the habit of translating the whole paragraph — find the idea and move on, or you will run out of time.</div>
+
+  <div class="notebox">
+    <label for="nb-m2">✏️ My takeaway — how Matching Information is different from Matching Headings:</label>
+    <textarea id="nb-m2" data-save placeholder="Headings = main idea of the paragraph. Information = a specific detail, and letters can repeat..."></textarea>
+  </div>
+
+  <h3>Step 3 · The practice passage</h3>
+  <div class="toolbar">
+    <button class="btn hi" data-hl="p2">🖊️ Highlighter: OFF</button>
+    <button class="btn" data-clearhl="p2">Clear highlights</button>
+    <span class="timer" data-timer="t2">⏱️ Suggested: 18 min</span>
+  </div>
+
+  <div class="reader">
+    <div>
+      <div class="passage" data-passage="p2">
+        <p><span class="pl">A</span>Over the past fifteen years, keeping bees has become a popular activity in some of the world's largest cities. Hives can now be found on the rooftops of hotels and offices, in community gardens, and on apartment balconies in places such as London, New York and Paris. In London alone, the number of registered hives has risen sharply, and similar increases have been recorded across Europe and North America. What was once a rural occupation has, in a single generation, become a familiar feature of city life.</p>
+        <p><span class="pl">B</span>People take up urban beekeeping for many different reasons. Some are worried by reports that bees and other pollinating insects are disappearing, and feel that keeping a hive is a way to help. Others are drawn by the pleasure of harvesting their own honey, or by the calming effect of caring for a colony after a stressful day at work. For many city dwellers, looking after bees offers a rare and welcome connection with the natural world.</p>
+        <p><span class="pl">C</span>One of the most surprising discoveries of recent years is that bees often do better in cities than in the countryside. Researchers have found that urban hives can produce more honey than rural ones, and that city bees are sometimes healthier. The reason appears to be that parks, gardens and street trees provide a wide variety of flowers throughout the year, while the surrounding farmland may offer little more than a single crop. City bees are also less likely to be exposed to the agricultural chemicals that harm their country cousins.</p>
+        <p><span class="pl">D</span>Bees are not only producers of honey; they are also vital pollinators. As they move from flower to flower, they carry pollen that allows plants to produce seeds and fruit. In cities, this service supports parks, gardens, and the growing number of allotments and rooftop plots where residents grow their own vegetables. Without the work of bees and other insects, much of this urban food growing would simply not be possible.</p>
+        <p><span class="pl">E</span>Yet the rapid growth of beekeeping has created an unexpected problem. In some neighbourhoods, so many hives have appeared that there are now more bees than the local flowers can feed. When this happens, honeybees compete with one another, and with wild pollinators, for a limited supply of nectar. Experts have begun to warn that simply adding more hives does not necessarily help nature, and may even do harm if the area cannot support them.</p>
+        <p><span class="pl">F</span>For these reasons, many cities are paying closer attention to how beekeeping is managed. Newcomers are encouraged to take proper training before they start, and in some places hives must be officially registered so that the authorities know where they are. Careful management is also essential to prevent disease, since a poorly kept hive can spread illness not only to other colonies but to wild bees as well.</p>
+        <p><span class="pl">G</span>Increasingly, specialists argue that the best way to protect pollinators is to think beyond honeybees altogether. Planting wildflowers, leaving areas of grass uncut, and creating nesting sites can support the many species of wild bee that are under the greatest threat. According to this view, anyone who truly wants to help would do better to improve the habitat than to add yet another hive to an already crowded city.</p>
+      </div>
+    </div>
+    <div class="notes-col">
+      <label for="mn-p2">📝 Margin notes (what is each paragraph about?):</label>
+      <textarea id="mn-p2" data-save placeholder="A = cities, growth
+B = reasons people start
+C = ...
+D = ...
+E = ...
+F = ...
+G = ..."></textarea>
+    </div>
+  </div>
+
+  <h3>Step 4 · Questions 8–15</h3>
+  <p class="footnote"><strong>Which paragraph contains the following information?</strong> Write the correct letter <strong>A–G</strong>. <em>NB You may use any letter more than once.</em></p>
+  <div data-quiz="mi">
+    <div class="q"><span class="num">8</span><div class="body">examples of cities where beekeeping has grown
+      <br><select data-q="8"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      <div class="res" data-res="8"></div></div></div>
+    <div class="q"><span class="num">9</span><div class="body">an explanation of why bees may be better off in cities than in rural areas
+      <br><select data-q="9"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      <div class="res" data-res="9"></div></div></div>
+    <div class="q"><span class="num">10</span><div class="body">the personal reasons that lead people to start keeping bees
+      <br><select data-q="10"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      <div class="res" data-res="10"></div></div></div>
+    <div class="q"><span class="num">11</span><div class="body">a description of how bees help people grow food
+      <br><select data-q="11"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      <div class="res" data-res="11"></div></div></div>
+    <div class="q"><span class="num">12</span><div class="body">a warning that increasing the number of hives may not benefit nature
+      <br><select data-q="12"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      <div class="res" data-res="12"></div></div></div>
+    <div class="q"><span class="num">13</span><div class="body">a reference to the official registration of hives
+      <br><select data-q="13"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      <div class="res" data-res="13"></div></div></div>
+    <div class="q"><span class="num">14</span><div class="body">mention of the danger of disease spreading to wild bees
+      <br><select data-q="14"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      <div class="res" data-res="14"></div></div></div>
+    <div class="q"><span class="num">15</span><div class="body">the suggestion that improving habitat is more useful than keeping honeybees
+      <br><select data-q="15"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      <div class="res" data-res="15"></div></div></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn solid" data-check="mi">✓ Check this module</button>
+    <button class="btn" data-reveal="ans-mi">Show full answer key</button>
+    <span class="scoreline" data-score="mi"></span>
+  </div>
+
+  <div class="answers" id="ans-mi">
+    <h4>Answer key &amp; explanations — Matching Information</h4>
+    <table>
+      <tr><th>Q</th><th>Answer</th><th>Why</th></tr>
+      <tr><td>8</td><td><strong>A</strong></td><td>"London, New York and Paris" — concrete examples of cities.</td></tr>
+      <tr><td>9</td><td><strong>C</strong></td><td>"bees often do better in cities… parks, gardens… variety of flowers… less… agricultural chemicals."</td></tr>
+      <tr><td>10</td><td><strong>B</strong></td><td>"worried… disappearing", "pleasure of harvesting their own honey", "calming effect" — personal reasons.</td></tr>
+      <tr><td>11</td><td><strong>D</strong></td><td>"carry pollen… allotments and rooftop plots where residents grow their own vegetables."</td></tr>
+      <tr><td>12</td><td><strong>E</strong></td><td>"adding more hives does not necessarily help nature, and may even do harm."</td></tr>
+      <tr><td>13</td><td><strong>F</strong></td><td>"hives must be officially registered so that the authorities know where they are."</td></tr>
+      <tr><td>14</td><td><strong>F</strong></td><td>Same paragraph, different detail: "spread illness… to wild bees as well." (Letters can repeat!)</td></tr>
+      <tr><td>15</td><td><strong>G</strong></td><td>"would do better to improve the habitat than to add yet another hive."</td></tr>
+    </table>
+    <p class="footnote">Notice that <strong>F was used twice</strong> (Q13 and Q14). That is the key feature of this question type — never assume each letter is used only once.</p>
+  </div>
+</section>
+
+<!-- ============== MODULE 3: SUMMARY COMPLETION ============== -->
+<section class="card" id="m3">
+  <h2>Module 3 — Summary Completion</h2>
+  <p class="lead">A short summary of part of the passage has gaps. You fill each gap — here, by choosing the best word from a box. The summary <em>paraphrases</em> the passage, so you must match meaning, then pick the word that fits the grammar.</p>
+
+  <h3>Step 1 · Warm up the vocabulary</h3>
+  <p class="footnote">Click to flip. (7 words)</p>
+  <div class="cards" data-cards>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">pulp</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">a soft, wet mass of crushed material</div><div class="ex">"The fibres are beaten into a pulp to make paper."</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">to refine</div><div class="pos">verb</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">to improve something by making small changes</div><div class="ex">"Cai Lun refined the method of making paper."</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">to spread</div><div class="pos">verb</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">to move and reach a wider area</div><div class="ex">"Papermaking spread westward along trade routes."</div><div class="l1">L1 tip: irregular — spread / spread / spread (no change).</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">to replace</div><div class="pos">verb</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">to take the place of something else</div><div class="ex">"Paper gradually replaced parchment."</div><div class="l1">L1 tip: "replace X <strong>with</strong> Y" — watch the preposition.</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">parchment</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">a writing surface made from treated animal skin</div><div class="ex">"Before paper, Europeans wrote on parchment."</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">literacy</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">the ability to read and write</div><div class="ex">"Cheap paper helped literacy to grow."</div><div class="l1">L1 tip: adjective = "literate" / "illiterate".</div></div>
+    </div></div>
+    <div class="flip"><div class="flip-in">
+      <div class="face front"><div class="w">a trade route</div><div class="pos">noun</div><div class="hint">tap to flip ↻</div></div>
+      <div class="face back"><div class="def">a path used by merchants to move goods between places</div><div class="ex">"Paper travelled along the trade routes of Asia."</div></div>
+    </div></div>
+  </div>
+
+  <h3>Step 2 · The method (how to solve it)</h3>
+  <div class="callout method">
+    <h4>Summary Completion (from a box) — 5 moves</h4>
+    <ol class="steps">
+      <li><strong>Read the whole summary first</strong> for general meaning — don't fill gaps yet.</li>
+      <li><strong>Predict the word type for each gap:</strong> noun? adjective? verb? This alone removes half the box options.</li>
+      <li><strong>Find the matching part of the passage.</strong> The summary follows the passage order, so gaps usually appear in sequence.</li>
+      <li><strong>Match meaning, then grammar.</strong> Pick the box word whose meaning fits AND whose form fits the sentence.</li>
+      <li><strong>Cross off used words.</strong> There are more words than gaps; some are deliberate traps with a related meaning.</li>
+    </ol>
+  </div>
+  <div class="callout l1"><strong>Turkish L1 trap:</strong> the box gives "near-miss" traps. Here, <em>light</em> is offered because silk really was light — but the gap needs the reason silk was unsuitable, which is that it was <em>expensive</em>. Always check the meaning the sentence actually needs.</div>
+
+  <div class="notebox">
+    <label for="nb-m3">✏️ My takeaway — my checklist for summary completion:</label>
+    <textarea id="nb-m3" data-save placeholder="1) read summary 2) predict word type 3) follow passage order 4) meaning + grammar 5) cross off used words..."></textarea>
+  </div>
+
+  <h3>Step 3 · The practice passage</h3>
+  <div class="toolbar">
+    <button class="btn hi" data-hl="p3">🖊️ Highlighter: OFF</button>
+    <button class="btn" data-clearhl="p3">Clear highlights</button>
+    <span class="timer" data-timer="t3">⏱️ Suggested: 18 min</span>
+  </div>
+
+  <div class="reader">
+    <div>
+      <div class="passage" data-passage="p3">
+        <p>Few inventions have done more to shape human history than paper. Today it is so ordinary that we rarely give it a thought, yet for most of the past two thousand years it was a precious commodity whose secret was closely guarded. The story of paper begins in ancient China, where, according to tradition, a court official named Cai Lun perfected a method of making it in around 105 CE. He was not the first to produce a writing surface, but he refined the process and brought it to the attention of the emperor, and his name has been linked with paper ever since.</p>
+        <p>Before paper, the Chinese wrote on strips of bamboo or on silk. Bamboo was cheap but extremely heavy; a single book might fill a cart. Silk, by contrast, produced light and elegant documents, but it was far too expensive for everyday use. Cai Lun's paper offered a solution that was both light and affordable. He made it by soaking plant materials — including tree bark, hemp, old rags and even worn-out fishing nets — and then beating them until they broke down into a soft, wet pulp. This pulp was mixed with water, lifted out of the vat on a flat screen known as a mould, and left to dry into a thin, even sheet.</p>
+        <p>For several centuries the Chinese kept the technique to themselves, but eventually it began to travel westward along the trading routes of Central Asia. A turning point came in 751 CE when, after a battle near the city of Talas, papermakers from China were taken prisoner by Arab forces. Their knowledge spread quickly through the Islamic world, and great paper mills were soon operating in cities such as Samarkand and Baghdad. Paper allowed scholars in these centres to copy and share books on an unprecedented scale.</p>
+        <p>From the Islamic world, papermaking finally reached Europe. It entered through Spain, which was then partly under Muslim rule, and through Italy, with the first European mills appearing by the twelfth and thirteenth centuries. There, paper gradually replaced parchment, a writing surface made from treated animal skin that was strong but slow and costly to prepare. Because paper could be produced far more cheaply and in much greater quantity, it opened the way for written material to reach ordinary people for the first time.</p>
+        <p>The full importance of paper became clear in the fifteenth century, when the printing press came into use in Europe. Printing depended on a plentiful, inexpensive surface, and paper was the perfect match. Together, the two technologies allowed books, pamphlets and ideas to spread across the continent at remarkable speed, helping to drive the growth of education and learning. In later centuries the demand for paper grew so great that manufacturers turned from rags to wood pulp, which remains the main raw material today.</p>
+        <p>Modern society still depends on paper in countless ways, from books and packaging to banknotes, even in an age of computers. At the same time, concern about the loss of forests has encouraged the recycling of paper and the search for more sustainable sources of pulp. The humble sheet first perfected by Cai Lun has travelled a very long way, yet its basic recipe — fibres broken down, spread thin and dried — has changed surprisingly little in nearly two thousand years.</p>
+      </div>
+    </div>
+    <div class="notes-col">
+      <label for="mn-p3">📝 Margin notes (timeline / key facts):</label>
+      <textarea id="mn-p3" data-save placeholder="105 CE = Cai Lun, China
+bamboo = heavy
+silk = expensive
+751 CE = Talas → Islamic world
+Spain + Italy → Europe
+replaced parchment
+printing press 15th C"></textarea>
+    </div>
+  </div>
+
+  <h3>Step 4 · Questions 16–24</h3>
+  <p class="footnote">Complete the summary below. Choose <strong>ONE word</strong> from the box for each gap.</p>
+  <div class="wordbox">
+    <strong>Word box:</strong><br>
+    <span>China</span><span>India</span><span>heavy</span><span>light</span><span>expensive</span>
+    <span>pulp</span><span>powder</span><span>mould</span><span>frame</span><span>westward</span>
+    <span>eastward</span><span>Spain</span><span>France</span><span>parchment</span><span>printing</span>
+  </div>
+
+  <div data-quiz="sum">
+    <p style="font-size:.98rem;line-height:2.1;">
+    The art of making paper began in ancient
+    <select data-q="16"><option value="">16 —</option><option>China</option><option>India</option><option>heavy</option><option>light</option><option>expensive</option><option>pulp</option><option>powder</option><option>mould</option><option>frame</option><option>westward</option><option>eastward</option><option>Spain</option><option>France</option><option>parchment</option><option>printing</option></select>,
+    where an official called Cai Lun improved the way it was produced. Earlier writing materials had serious drawbacks: bamboo was very
+    <select data-q="17"><option value="">17 —</option><option>China</option><option>India</option><option>heavy</option><option>light</option><option>expensive</option><option>pulp</option><option>powder</option><option>mould</option><option>frame</option><option>westward</option><option>eastward</option><option>Spain</option><option>France</option><option>parchment</option><option>printing</option></select>,
+    while silk was too
+    <select data-q="18"><option value="">18 —</option><option>China</option><option>India</option><option>heavy</option><option>light</option><option>expensive</option><option>pulp</option><option>powder</option><option>mould</option><option>frame</option><option>westward</option><option>eastward</option><option>Spain</option><option>France</option><option>parchment</option><option>printing</option></select>
+    for ordinary use. Cai Lun's method involved breaking plant fibres down into a wet
+    <select data-q="19"><option value="">19 —</option><option>China</option><option>India</option><option>heavy</option><option>light</option><option>expensive</option><option>pulp</option><option>powder</option><option>mould</option><option>frame</option><option>westward</option><option>eastward</option><option>Spain</option><option>France</option><option>parchment</option><option>printing</option></select>,
+    which was then lifted from the water on a flat
+    <select data-q="20"><option value="">20 —</option><option>China</option><option>India</option><option>heavy</option><option>light</option><option>expensive</option><option>pulp</option><option>powder</option><option>mould</option><option>frame</option><option>westward</option><option>eastward</option><option>Spain</option><option>France</option><option>parchment</option><option>printing</option></select>
+    and dried into a sheet. The technique slowly spread
+    <select data-q="21"><option value="">21 —</option><option>China</option><option>India</option><option>heavy</option><option>light</option><option>expensive</option><option>pulp</option><option>powder</option><option>mould</option><option>frame</option><option>westward</option><option>eastward</option><option>Spain</option><option>France</option><option>parchment</option><option>printing</option></select>
+    along the trade routes, and after a battle in 751 CE it reached the Islamic world. Eventually it arrived in Europe through
+    <select data-q="22"><option value="">22 —</option><option>China</option><option>India</option><option>heavy</option><option>light</option><option>expensive</option><option>pulp</option><option>powder</option><option>mould</option><option>frame</option><option>westward</option><option>eastward</option><option>Spain</option><option>France</option><option>parchment</option><option>printing</option></select>
+    and Italy, where it took the place of
+    <select data-q="23"><option value="">23 —</option><option>China</option><option>India</option><option>heavy</option><option>light</option><option>expensive</option><option>pulp</option><option>powder</option><option>mould</option><option>frame</option><option>westward</option><option>eastward</option><option>Spain</option><option>France</option><option>parchment</option><option>printing</option></select>,
+    a material made from animal skin. The arrival of cheap paper later made possible the spread of the
+    <select data-q="24"><option value="">24 —</option><option>China</option><option>India</option><option>heavy</option><option>light</option><option>expensive</option><option>pulp</option><option>powder</option><option>mould</option><option>frame</option><option>westward</option><option>eastward</option><option>Spain</option><option>France</option><option>parchment</option><option>printing</option></select>
+    press and the books it produced.
+    </p>
+    <div class="res" data-res="16"></div><div class="res" data-res="17"></div><div class="res" data-res="18"></div>
+    <div class="res" data-res="19"></div><div class="res" data-res="20"></div><div class="res" data-res="21"></div>
+    <div class="res" data-res="22"></div><div class="res" data-res="23"></div><div class="res" data-res="24"></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn solid" data-check="sum">✓ Check this module</button>
+    <button class="btn" data-reveal="ans-sum">Show full answer key</button>
+    <span class="scoreline" data-score="sum"></span>
+  </div>
+
+  <div class="answers" id="ans-sum">
+    <h4>Answer key &amp; explanations — Summary Completion</h4>
+    <table>
+      <tr><th>Q</th><th>Answer</th><th>Why</th></tr>
+      <tr><td>16</td><td><strong>China</strong></td><td>"The story of paper begins in ancient China." Trap: <em>India</em>.</td></tr>
+      <tr><td>17</td><td><strong>heavy</strong></td><td>"Bamboo was cheap but extremely heavy."</td></tr>
+      <tr><td>18</td><td><strong>expensive</strong></td><td>"Silk… was far too expensive for everyday use." Trap: <em>light</em> (silk was light, but that is not why it was unsuitable).</td></tr>
+      <tr><td>19</td><td><strong>pulp</strong></td><td>"beating them until they broke down into a soft, wet pulp." Trap: <em>powder</em> (dry, not wet).</td></tr>
+      <tr><td>20</td><td><strong>mould</strong></td><td>"lifted out of the vat on a flat screen known as a mould." Trap: <em>frame</em>.</td></tr>
+      <tr><td>21</td><td><strong>westward</strong></td><td>"it began to travel westward." Trap: <em>eastward</em>.</td></tr>
+      <tr><td>22</td><td><strong>Spain</strong></td><td>"It entered through Spain… and through Italy." Trap: <em>France</em>.</td></tr>
+      <tr><td>23</td><td><strong>parchment</strong></td><td>"paper gradually replaced parchment, a writing surface made from treated animal skin."</td></tr>
+      <tr><td>24</td><td><strong>printing</strong></td><td>"the printing press came into use… paper was the perfect match."</td></tr>
+    </table>
+    <p class="footnote">Never used: <strong>India, light, powder, frame, eastward, France</strong> — all meaning-traps placed next to the right answer.</p>
+  </div>
+</section>
+
+<!-- ============== SCORING ============== -->
+<section class="card" id="score">
+  <h2>Self-scoring &amp; band table</h2>
+  <p class="lead">Press the three <em>Check this module</em> buttons above, then read your total here. This pack has <strong>24 questions</strong>. A full IELTS Reading test has 40, so use the percentage as your guide.</p>
+  <div class="scoreline" data-score="total">Total so far: press the check buttons above.</div>
+
+  <h3>Raw score → Band (Academic Reading, approximate)</h3>
+  <table class="band">
+    <tr><th>Correct / 40</th><th>30–32</th><th>27–29</th><th>23–26</th><th>19–22</th><th>15–18</th></tr>
+    <tr><td>Band</td><td>7.0</td><td>6.5</td><td>6.0</td><td>5.5</td><td>5.0</td></tr>
+  </table>
+  <p class="footnote">On this 24-question pack: about <strong>18+/24 ≈ Band 6.5 pace</strong>, <strong>20+/24 ≈ Band 7 pace</strong>. Don't chase a perfect score on day one — chase <em>understanding why each wrong answer was wrong</em>. That is what moves the band.</p>
+
+  <div class="callout tip"><strong>After every attempt, write the lost marks in your error log:</strong> was it (a) a missed paraphrase, (b) the wrong word type, (c) a same-word trap, or (d) just running out of time? Four weeks of logging this will show you your one real weakness.</div>
+
+  <div class="toolbar" style="margin-top:18px;">
+    <button class="btn" data-savenotes>💾 Save my notes now</button>
+    <button class="btn" data-clearnotes>🗑️ Clear my notes (fresh copy)</button>
+    <span class="saveflash" data-flash></span>
+  </div>
+  <p class="footnote">Built with the IELTS Academic Instructor method · grounded in spaced retrieval, interleaving and realistic band progression · Turkish L1 patterns flagged throughout.</p>
+</section>
+
+</div><!-- /wrap -->
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "ielts_reading_cemile_v1";
+  // ---------- safe storage ----------
+  var store = {
+    get:function(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ return {}; } },
+    set:function(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); return true; }catch(e){ return false; } }
+  };
+  var state = store.get();
+  function persist(){ store.set(state); }
+
+  // ---------- answer keys ----------
+  var KEYS = {
+    mh:{ "1":"ii","2":"vii","3":"iv","4":"vi","5":"ix","6":"x","7":"i" },
+    mi:{ "8":"A","9":"C","10":"B","11":"D","12":"E","13":"F","14":"F","15":"G" },
+    sum:{ "16":"China","17":"heavy","18":"expensive","19":"pulp","20":"mould",
+          "21":"westward","22":"Spain","23":"parchment","24":"printing" }
+  };
+
+  // ---------- vocab flip ----------
+  document.querySelectorAll(".flip").forEach(function(c){
+    c.addEventListener("click", function(){ c.classList.toggle("is-flipped"); });
+  });
+
+  // ---------- saveable textareas ----------
+  document.querySelectorAll("textarea[data-save]").forEach(function(t){
+    if(state.notes && state.notes[t.id]!=null){ t.value = state.notes[t.id]; }
+    t.addEventListener("input", function(){
+      state.notes = state.notes || {};
+      state.notes[t.id] = t.value;
+      persist();
+    });
+  });
+
+  // ---------- highlighter ----------
+  var hlActive = {}; // passage id -> bool
+  function restoreHL(pid){
+    if(state.hl && state.hl[pid]){
+      var p = document.querySelector('[data-passage="'+pid+'"]');
+      if(p) p.innerHTML = state.hl[pid];
+    }
+  }
+  ["p1","p2","p3"].forEach(restoreHL);
+
+  document.querySelectorAll("[data-hl]").forEach(function(btn){
+    var pid = btn.getAttribute("data-hl");
+    btn.addEventListener("click", function(){
+      hlActive[pid] = !hlActive[pid];
+      btn.classList.toggle("active", hlActive[pid]);
+      btn.textContent = hlActive[pid] ? "🖊️ Highlighter: ON" : "🖊️ Highlighter: OFF";
+      var p = document.querySelector('[data-passage="'+pid+'"]');
+      if(p) p.classList.toggle("hl-on", hlActive[pid]);
+    });
+  });
+
+  function saveHL(pid){
+    var p = document.querySelector('[data-passage="'+pid+'"]');
+    if(!p) return;
+    state.hl = state.hl || {};
+    state.hl[pid] = p.innerHTML;
+    persist();
+  }
+
+  document.querySelectorAll("[data-passage]").forEach(function(p){
+    var pid = p.getAttribute("data-passage");
+    p.addEventListener("mouseup", function(){
+      if(!hlActive[pid]) return;
+      var sel = window.getSelection();
+      if(!sel || sel.isCollapsed) return;
+      var range = sel.getRangeAt(0);
+      // only highlight if selection is fully within this passage
+      if(!p.contains(range.commonAncestorContainer)) return;
+      try{
+        var mark = document.createElement("mark");
+        mark.className = "uh";
+        mark.appendChild(range.extractContents());
+        range.insertNode(mark);
+        sel.removeAllRanges();
+        saveHL(pid);
+      }catch(e){ /* selection crossed elements; ignore */ }
+    });
+  });
+
+  document.querySelectorAll("[data-clearhl]").forEach(function(btn){
+    var pid = btn.getAttribute("data-clearhl");
+    btn.addEventListener("click", function(){
+      var p = document.querySelector('[data-passage="'+pid+'"]');
+      if(!p) return;
+      p.querySelectorAll("mark.uh").forEach(function(m){
+        var parent = m.parentNode;
+        while(m.firstChild){ parent.insertBefore(m.firstChild, m); }
+        parent.removeChild(m);
+        parent.normalize();
+      });
+      saveHL(pid);
+    });
+  });
+
+  // ---------- restore saved answers ----------
+  function allSelects(){ return document.querySelectorAll("select[data-q]"); }
+  allSelects().forEach(function(s){
+    var q = s.getAttribute("data-q");
+    if(state.ans && state.ans[q]!=null){ s.value = state.ans[q]; }
+    s.addEventListener("change", function(){
+      state.ans = state.ans || {};
+      state.ans[q] = s.value;
+      persist();
+    });
+  });
+
+  // ---------- checking ----------
+  var moduleScores = {};
+  function norm(v){ return (v||"").trim().toLowerCase(); }
+
+  function checkModule(mod){
+    var key = KEYS[mod];
+    var correct = 0, total = 0;
+    Object.keys(key).forEach(function(q){
+      total++;
+      var sel = document.querySelector('select[data-q="'+q+'"]');
+      var res = document.querySelector('[data-res="'+q+'"]');
+      var got = sel ? sel.value : "";
+      var ok = norm(got) === norm(key[q]);
+      if(ok) correct++;
+      if(res){
+        res.classList.add("show");
+        res.classList.toggle("ok", ok);
+        res.classList.toggle("no", !ok);
+        res.textContent = ok ? ("✓ Q"+q+": correct ("+key[q]+")")
+                             : ("✗ Q"+q+": you put “"+(got||"—")+"”. Correct = "+key[q]);
+      }
+    });
+    moduleScores[mod] = {c:correct,t:total};
+    var sc = document.querySelector('[data-score="'+mod+'"]');
+    if(sc) sc.textContent = "Score: "+correct+" / "+total;
+    updateTotal();
+  }
+
+  function updateTotal(){
+    var c=0,t=0, any=false;
+    ["mh","mi","sum"].forEach(function(m){
+      if(moduleScores[m]){ any=true; c+=moduleScores[m].c; t+=moduleScores[m].t; }
+    });
+    var el = document.querySelector('[data-score="total"]');
+    if(el){
+      if(!any){ el.textContent = "Total so far: press the check buttons above."; return; }
+      var pct = Math.round((c/ (t||1))*100);
+      var pace = pct>=83 ? "Band 7 pace 🎉" : pct>=75 ? "Band 6.5 pace 👍" : pct>=63 ? "Band 6 pace — keep going" : "Below 6 — review the explanations and retry";
+      el.textContent = "Total: "+c+" / "+t+"  ("+pct+"%) — "+pace;
+    }
+  }
+
+  document.querySelectorAll("[data-check]").forEach(function(b){
+    b.addEventListener("click", function(){ checkModule(b.getAttribute("data-check")); });
+  });
+
+  document.querySelectorAll("[data-reveal]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var box = document.getElementById(b.getAttribute("data-reveal"));
+      if(box){ box.classList.toggle("show"); b.textContent = box.classList.contains("show") ? "Hide answer key" : "Show full answer key"; }
+    });
+  });
+
+  // ---------- save / clear ----------
+  function flash(msg){
+    var f = document.querySelector("[data-flash]");
+    if(f){ f.textContent = msg; setTimeout(function(){ f.textContent=""; }, 2500); }
+  }
+  document.querySelectorAll("[data-savenotes]").forEach(function(b){
+    b.addEventListener("click", function(){ persist(); flash("Saved ✓"); });
+  });
+  document.querySelectorAll("[data-clearnotes]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(!confirm("Clear ALL your notes, highlights and answers in this file? This cannot be undone.")) return;
+      try{ localStorage.removeItem(KEY); }catch(e){}
+      location.reload();
+    });
+  });
+})();
+</script>
+</body>
+</html>
